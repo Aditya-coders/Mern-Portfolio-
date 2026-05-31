@@ -1,0 +1,978 @@
+/* Education.css - Premium Card Styling with Complete Mobile Responsive Design */
+
+/* =========================
+   EDUCATION SECTION
+========================= */
+.education {
+  width: 100%;
+  padding: clamp(60px, 8vw, 120px) clamp(16px, 5vw, 8%) clamp(40px, 6vw, 80px);
+  background: transparent;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.education-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   HEADER WITH LINING
+========================= */
+.education-header {
+  text-align: center;
+  margin-bottom: clamp(30px, 5vw, 60px);
+  padding: 0 clamp(10px, 3vw, 20px);
+  position: relative;
+}
+
+/* Top decorative line */
+.education-header::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d9ff, #7ee7ff, #00d9ff, transparent);
+  border-radius: 2px;
+}
+
+/* Bottom lining divider */
+.education-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #00d9ff, #00d9ff 6px, transparent 6px, transparent 12px);
+  border-radius: 2px;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(0, 217, 255, 0.1);
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  color: #7ee7ff;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 500;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+  position: relative;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .section-tag {
+    white-space: normal;
+    gap: 6px;
+    padding: 4px 12px;
+    font-size: 10px;
+  }
+}
+
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  background: #00d9ff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.tag-line {
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, #00d9ff, transparent);
+  display: inline-block;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+/* Inner lining on tag */
+.section-tag::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.section-tag:hover::before {
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.education-header h1 {
+  font-size: clamp(24px, 6vw, 56px);
+  color: #ffffff;
+  margin-bottom: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #00d9ff, #7ee7ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.education-desc {
+  max-width: 780px;
+  margin: 0 auto;
+  color: #d1d5db;
+  font-size: clamp(13px, 3.5vw, 17px);
+  line-height: 1.6;
+  padding: 0 10px;
+}
+
+/* =========================
+   TIMELINE LINE - PREMIUM
+========================= */
+.vertical-timeline {
+  width: 100% !important;
+}
+
+.vertical-timeline::before {
+  background: linear-gradient(to bottom, #00d9ff, #0077ff, rgba(0, 217, 255, 0.3)) !important;
+  width: clamp(2px, 0.5vw, 4px) !important;
+  border-radius: 30px !important;
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.5) !important;
+}
+
+/* =========================
+   TIMELINE CARD - PREMIUM LINING
+========================= */
+.vertical-timeline-element {
+  margin: clamp(1.5em, 4vw, 2.5em) 0 !important;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s ease-out;
+}
+
+.vertical-timeline-element.timeline-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Card Container */
+.vertical-timeline-element-content {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: clamp(14px, 3vw, 28px) !important;
+  border-radius: clamp(16px, 4vw, 24px) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18) !important;
+  transition: all 0.35s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Inner border lining */
+.vertical-timeline-element-content::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: clamp(3px, 1vw, 6px) !important;
+  border-radius: clamp(12px, 3vw, 18px) !important;
+  border: 1px solid rgba(0, 217, 255, 0.08) !important;
+  pointer-events: none !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Left accent line */
+.vertical-timeline-element-content .left-accent {
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  background: linear-gradient(to bottom, #00d9ff, #7ee7ff, #00d9ff);
+  border-radius: 3px;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.vertical-timeline-element-content:hover {
+  transform: translateY(-5px) !important;
+  border-color: rgba(0, 217, 255, 0.2) !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24), 0 0 25px rgba(0, 217, 255, 0.12) !important;
+}
+
+@media (max-width: 768px) {
+  .vertical-timeline-element-content:hover {
+    transform: translateY(-3px) !important;
+  }
+}
+
+.vertical-timeline-element-content:hover::before {
+  border-color: rgba(0, 217, 255, 0.2) !important;
+  box-shadow: 0 0 8px rgba(0, 217, 255, 0.1) !important;
+}
+
+/* Shimmer effect - disabled on mobile for performance */
+@media (min-width: 769px) {
+  .vertical-timeline-element-content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    transition: left 0.5s ease;
+    pointer-events: none;
+  }
+
+  .vertical-timeline-element-content:hover::after {
+    left: 100%;
+  }
+}
+
+/* Arrow styling */
+.vertical-timeline-element-content-arrow {
+  border-right: 7px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* =========================
+   CARD CONTENT STYLES
+========================= */
+.timeline-card-content {
+  position: relative;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(12px, 2vw, 16px);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card-icon-wrapper {
+  position: relative;
+  width: clamp(32px, 6vw, 40px);
+  height: clamp(32px, 6vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-glow {
+  position: absolute;
+  inset: -4px;
+  background: radial-gradient(circle, rgba(0,217,255,0.3), transparent);
+  border-radius: 50%;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+.card-number {
+  font-size: clamp(10px, 2.5vw, 12px);
+  font-weight: 700;
+  color: #00d9ff;
+  background: rgba(0,217,255,0.1);
+  padding: clamp(3px, 1.5vw, 4px) clamp(6px, 2vw, 8px);
+  border-radius: 8px;
+  border: 1px solid rgba(0,217,255,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.card-decoration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.decoration-line {
+  width: clamp(20px, 6vw, 40px);
+  height: 1px;
+  background: linear-gradient(90deg, #00d9ff, transparent);
+}
+
+.decoration-dot {
+  width: 5px;
+  height: 5px;
+  background: #00d9ff;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.card-footer-line {
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,217,255,0.2), transparent);
+  transform: scaleX(0);
+  transition: transform 0.5s ease;
+}
+
+.vertical-timeline-element-content:hover .card-footer-line {
+  transform: scaleX(1);
+}
+
+/* =========================
+   ICON - PREMIUM
+========================= */
+.vertical-timeline-element-icon {
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.35) !important;
+  background: linear-gradient(135deg, #00d9ff, #0077ff) !important;
+  transition: all 0.3s ease !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.vertical-timeline-element-icon:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.5) !important;
+}
+
+@media (max-width: 480px) {
+  .vertical-timeline-element-icon:hover {
+    transform: scale(1.03) !important;
+  }
+}
+
+/* =========================
+   DATE BADGE - STYLED
+========================= */
+.vertical-timeline-element-date {
+  color: #7ee7ff !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  font-size: clamp(10px, 2.5vw, 13px) !important;
+  padding: clamp(4px, 1.5vw, 6px) clamp(10px, 2.5vw, 14px) !important;
+  background: rgba(0, 217, 255, 0.1) !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(0, 217, 255, 0.25) !important;
+  display: inline-block !important;
+  width: fit-content !important;
+  letter-spacing: 0.3px !important;
+  margin-bottom: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* =========================
+   TEXT STYLING
+========================= */
+.vertical-timeline-element-title {
+  color: #ffffff !important;
+  font-size: clamp(18px, 4vw, 28px) !important;
+  margin-bottom: 6px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.3px !important;
+  word-break: break-word;
+}
+
+.vertical-timeline-element-subtitle {
+  color: #7ee7ff !important;
+  font-size: clamp(12px, 3vw, 16px) !important;
+  margin-bottom: 10px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 4px !important;
+  word-break: break-word;
+}
+
+/* Underline lining for subtitle */
+.vertical-timeline-element-subtitle::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: clamp(25px, 8vw, 40px) !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, #00d9ff, transparent) !important;
+  border-radius: 2px !important;
+}
+
+.vertical-timeline-element-content p {
+  color: #cbd5e1 !important;
+  font-size: clamp(12px, 3vw, 14px) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 14px !important;
+  word-break: break-word;
+}
+
+/* =========================
+   BADGE - PREMIUM LINING
+========================= */
+.badge-wrapper {
+  margin-top: 12px;
+}
+
+.edu-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px !important;
+  padding: clamp(4px, 1.5vw, 6px) clamp(10px, 2.5vw, 14px) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.12), rgba(0, 119, 255, 0.12)) !important;
+  color: #ffffff !important;
+  font-size: clamp(10px, 2.5vw, 12px) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  border: 1px solid rgba(0, 217, 255, 0.25) !important;
+  transition: all 0.25s ease !important;
+  backdrop-filter: blur(4px) !important;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.badge-dot {
+  width: 5px;
+  height: 5px;
+  background: #7ee7ff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* =========================
+   BACKGROUND DECORATION
+========================= */
+.edu-bg-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,217,255,0.05), transparent);
+  filter: blur(60px);
+}
+
+.orb-lg {
+  width: 400px;
+  height: 400px;
+  top: 10%;
+  right: -100px;
+  animation: floatOrb 20s ease-in-out infinite;
+}
+
+.orb-sm {
+  width: 250px;
+  height: 250px;
+  bottom: 10%;
+  left: -50px;
+  animation: floatOrb 15s ease-in-out infinite reverse;
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(30px, -30px) rotate(120deg);
+  }
+  66% {
+    transform: translate(-20px, 20px) rotate(240deg);
+  }
+}
+
+/* Hide background animations on mobile for performance */
+@media (max-width: 768px) {
+  .bg-orb {
+    display: none;
+  }
+}
+
+/* =========================
+   LARGE TABLET (1170px and below)
+========================= */
+@media (max-width: 1170px) {
+  .vertical-timeline-element-date {
+    display: block !important;
+    float: none !important;
+    margin-bottom: 12px !important;
+    padding-top: 0 !important;
+  }
+  
+  .education-header::before,
+  .education-header::after {
+    display: none;
+  }
+}
+
+/* =========================
+   TABLET (992px and below)
+========================= */
+@media (max-width: 992px) {
+  .education-container {
+    max-width: 100%;
+  }
+  
+  .vertical-timeline-element-content {
+    padding: 18px !important;
+  }
+  
+  .card-header {
+    margin-bottom: 12px;
+  }
+}
+
+/* =========================
+   SMALL TABLET & LARGE PHONE (768px and below)
+========================= */
+@media (max-width: 768px) {
+  .education {
+    padding: 70px 4% 45px;
+  }
+
+  .vertical-timeline::before {
+    left: 18px !important;
+  }
+
+  .vertical-timeline-element-icon {
+    width: 40px !important;
+    height: 40px !important;
+    left: -2px !important;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.35) !important;
+  }
+
+  .vertical-timeline-element-content {
+    margin-left: 55px !important;
+    padding: 16px !important;
+  }
+  
+  .vertical-timeline-element-content::before {
+    inset: 4px !important;
+    border-radius: 14px !important;
+  }
+
+  .vertical-timeline-element-content-arrow {
+    border-right: 7px solid rgba(255, 255, 255, 0.06) !important;
+    left: 48px !important;
+  }
+
+  .vertical-timeline-element-date {
+    margin-bottom: 10px !important;
+  }
+  
+  .vertical-timeline-element-subtitle::after {
+    width: 30px !important;
+  }
+  
+  .decoration-line {
+    width: 25px !important;
+  }
+  
+  .card-footer-line {
+    bottom: -8px;
+  }
+  
+  .badge-wrapper {
+    margin-top: 10px;
+  }
+}
+
+/* =========================
+   MOBILE (576px and below)
+========================= */
+@media (max-width: 576px) {
+  .education {
+    padding: 60px 3.5% 40px;
+  }
+
+  .education-header {
+    margin-bottom: 28px;
+  }
+
+  .section-tag {
+    padding: 4px 12px;
+    font-size: 10px;
+    gap: 5px;
+  }
+  
+  .education-header h1 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  
+  .education-desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .vertical-timeline::before {
+    left: 14px !important;
+    width: 2.5px !important;
+  }
+
+  .vertical-timeline-element {
+    margin: 1.8em 0 !important;
+  }
+
+  .vertical-timeline-element-icon {
+    width: 36px !important;
+    height: 36px !important;
+    left: -2px !important;
+  }
+
+  .vertical-timeline-element-content {
+    margin-left: 48px !important;
+    padding: 14px !important;
+    border-radius: 20px !important;
+  }
+  
+  .vertical-timeline-element-content::before {
+    inset: 3px !important;
+    border-radius: 12px !important;
+  }
+
+  .vertical-timeline-element-content-arrow {
+    left: 41px !important;
+  }
+
+  .vertical-timeline-element-title {
+    line-height: 1.35 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .vertical-timeline-element-subtitle {
+    margin-bottom: 8px !important;
+  }
+  
+  .vertical-timeline-element-subtitle::after {
+    width: 25px !important;
+    height: 1.5px !important;
+  }
+  
+  .vertical-timeline-element-content p {
+    margin-bottom: 12px !important;
+  }
+
+  .edu-badge {
+    padding: 4px 10px !important;
+    gap: 6px;
+  }
+  
+  .card-number {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+  
+  .decoration-line {
+    width: 20px !important;
+  }
+  
+  .decoration-dot {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .badge-wrapper {
+    margin-top: 8px;
+  }
+  
+  .card-header {
+    margin-bottom: 10px;
+  }
+}
+
+/* =========================
+   EXTRA SMALL MOBILE (380px and below)
+========================= */
+@media (max-width: 380px) {
+  .education {
+    padding: 50px 3% 35px;
+  }
+  
+  .education-header h1 {
+    font-size: 20px;
+  }
+  
+  .education-desc {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  
+  .section-tag {
+    font-size: 9px;
+    padding: 3px 10px;
+  }
+  
+  .tag-dot {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .tag-line {
+    width: 20px;
+  }
+
+  .vertical-timeline-element {
+    margin: 1.5em 0 !important;
+  }
+  
+  .vertical-timeline::before {
+    left: 12px !important;
+    width: 2px !important;
+  }
+
+  .vertical-timeline-element-icon {
+    width: 32px !important;
+    height: 32px !important;
+    left: -2px !important;
+  }
+
+  .vertical-timeline-element-content {
+    margin-left: 42px !important;
+    padding: 12px !important;
+    border-radius: 18px !important;
+  }
+  
+  .vertical-timeline-element-content::before {
+    inset: 3px !important;
+    border-radius: 10px !important;
+  }
+
+  .vertical-timeline-element-content-arrow {
+    left: 35px !important;
+  }
+
+  .vertical-timeline-element-title {
+    font-size: 16px !important;
+  }
+
+  .vertical-timeline-element-subtitle {
+    font-size: 11px !important;
+  }
+
+  .vertical-timeline-element-content p {
+    font-size: 10.5px !important;
+    line-height: 1.5 !important;
+  }
+  
+  .edu-badge {
+    font-size: 9px !important;
+    padding: 3px 8px !important;
+    gap: 5px;
+  }
+  
+  .badge-dot {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .card-number {
+    font-size: 8px;
+    padding: 2px 4px;
+  }
+  
+  .decoration-line {
+    width: 15px !important;
+  }
+  
+  .decoration-dot {
+    width: 3px;
+    height: 3px;
+  }
+  
+  .vertical-timeline-element-date {
+    font-size: 9px !important;
+    padding: 3px 8px !important;
+  }
+  
+  .card-icon-wrapper {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* =========================
+   SMOOTH CARD ANIMATIONS (Optimized for mobile)
+========================= */
+.vertical-timeline-element {
+  animation: cardReveal 0.45s ease-out forwards;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.vertical-timeline-element:nth-child(1) { animation-delay: 0.05s; }
+.vertical-timeline-element:nth-child(2) { animation-delay: 0.15s; }
+.vertical-timeline-element:nth-child(3) { animation-delay: 0.25s; }
+
+@keyframes cardReveal {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Disable animations on very slow devices */
+@media (prefers-reduced-motion: reduce) {
+  .vertical-timeline-element {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .vertical-timeline-element-content:hover {
+    transform: none !important;
+  }
+  
+  .icon-glow {
+    animation: none;
+  }
+  
+  .badge-dot {
+    animation: none;
+  }
+}
+
+/* =========================
+   TOUCH DEVICE OPTIMIZATIONS
+========================= */
+@media (hover: none) and (pointer: coarse) {
+  .vertical-timeline-element-content:hover {
+    transform: none !important;
+  }
+  
+  .vertical-timeline-element-icon:hover {
+    transform: none !important;
+  }
+  
+  .edu-badge:hover {
+    transform: none !important;
+  }
+  
+  .section-tag::before {
+    display: none;
+  }
+  
+  /* Add active state for touch feedback */
+  .vertical-timeline-element-content:active {
+    transform: scale(0.98) !important;
+    transition: transform 0.1s ease !important;
+  }
+  
+  .edu-badge:active {
+    background: rgba(0, 217, 255, 0.25) !important;
+    transition: background 0.1s ease !important;
+  }
+}
+
+/* =========================
+   SAFE AREA INSETS FOR NOTCH DEVICES
+========================= */
+@supports (padding: max(0px)) {
+  .education {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+/* =========================
+   LANDSCAPE MODE OPTIMIZATION
+========================= */
+@media (max-height: 500px) and (orientation: landscape) {
+  .education {
+    padding: 40px 4% 30px;
+  }
+  
+  .education-header {
+    margin-bottom: 20px;
+  }
+  
+  .education-header h1 {
+    font-size: 20px;
+  }
+  
+  .education-desc {
+    font-size: 11px;
+  }
+  
+  .vertical-timeline-element {
+    margin: 1em 0 !important;
+  }
+  
+  .vertical-timeline-element-content {
+    padding: 10px !important;
+  }
+  
+  .vertical-timeline-element-title {
+    font-size: 16px !important;
+  }
+  
+  .vertical-timeline-element-subtitle {
+    font-size: 11px !important;
+  }
+  
+  .vertical-timeline-element-content p {
+    font-size: 10px !important;
+    margin-bottom: 8px !important;
+  }
+  
+  .badge-wrapper {
+    margin-top: 6px;
+  }
+  
+  .edu-badge {
+    padding: 2px 8px !important;
+    font-size: 8px !important;
+  }
+}
+
+/* =========================
+   HIGH RESOLUTION SCREENS (Retina)
+========================= */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .vertical-timeline-element-content {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  
+  .vertical-timeline-element-icon {
+    box-shadow: 0 0 25px rgba(0, 217, 255, 0.4) !important;
+  }
+}
